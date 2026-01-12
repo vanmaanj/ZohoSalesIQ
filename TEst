@@ -1,0 +1,57 @@
+{
+  "event": "conversation.created",
+  "event_id": "evt_9f2b2a7c1b7a4c1d",
+  "occurred_at": "2026-01-12T14:22:31Z",
+  "account_id": "acc_1234567890",
+  "department": {
+    "id": "dep_sales",
+    "name": "Sales"
+  },
+  "conversation": {
+    "id": "cnv_100245",
+    "channel": "chat",
+    "status": "open",
+    "started_at": "2026-01-12T14:22:31Z",
+    "last_activity_at": "2026-01-12T14:22:45Z",
+    "subject": "Product questions",
+    "language": "en",
+    "tags": [
+      "inbound",
+      "website"
+    ]
+  },
+  "visitor": {
+    "id": "vis_778899",
+    "name": "Taylor Reed",
+    "email": "taylor.reed@example.com",
+    "phone": "+1-919-555-0142",
+    "timezone": "America/New_York",
+    "location": {
+      "country": "US",
+      "region": "NC",
+      "city": "Raleigh"
+    },
+    "device": {
+      "type": "desktop",
+      "os": "macOS",
+      "browser": "Chrome"
+    },
+    "first_seen_at": "2026-01-12T14:05:02Z",
+    "last_seen_at": "2026-01-12T14:22:45Z",
+    "custom": {
+      "utm_source": "google",
+      "utm_medium": "cpc",
+      "utm_campaign": "brand_search"
+    }
+  },
+  "operator": {
+    "id": "op_4401",
+    "name": "Jordan V",
+    "email": "agent@example.com"
+  },
+  "page": {
+    "title": "Pricing",
+    "path": "/pricing",
+    "referrer": "/features"
+  }
+}
