@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZohoSalesIQ</title>
+    <script>
+    (function(apiKey){
+        (function(p,e,n,d,o){var v,w,x,y,z;o=p[d]=p[d]||{};o._q=o._q||[];
+        v=['initialize','identify','updateOptions','pageLoad','track', 'trackAgent'];for(w=0,x=v.length;w<x;++w)(function(m){
+        o[m]=o[m]||function(){o._q[m===v[0]?'unshift':'push']([m].concat([].slice.call(arguments,0)));};})(v[w]);
+        y=e.createElement(n);y.async=!0;y.src='https://cdn.pendo.io/agent/static/'+apiKey+'/pendo.js';
+        z=e.getElementsByTagName(n)[0];z.parentNode.insertBefore(y,z);})(window,document,'script','pendo');
+    })('cd0fd440-4999-416a-b2ea-5738278bc453');
+    </script>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+    // 1. Initialize Pendo at app entry — exactly once.
+    // Empty visitor.id lets the SDK resolve from cookies/localStorage if available,
+    // otherwise it falls back to a new anonymous visitor.
+    pendo.initialize({
+        visitor: {
+            id: ''
+        }
+    });
+
+    // 2. Sign-in callback — call pendo.identify with full visitor and account metadata.
+    // In a real integration, call this function when the user signs in and
+    // visitor/account data becomes available from the ZohoSalesIQ event payload.
+    function onSignIn(event) {
+        var visitor = event.visitor;
+
+        pendo.identify({
+            visitor: {
+                id:              visitor.id,
+                email:           visitor.email,
+                full_name:       visitor.name,
+                phone:           visitor.phone,
+                timezone:        visitor.timezone,
+                locationCountry: visitor.location.country,
+                locationRegion:  visitor.location.region,
+                locationCity:    visitor.location.city,
+                deviceType:      visitor.device.type,
+                deviceOs:        visitor.device.os,
+                deviceBrowser:   visitor.device.browser,
+                firstSeenAt:     visitor.first_seen_at,
+                lastSeenAt:      visitor.last_seen_at,
+                utmSource:       visitor.custom.utm_source,
+                utmMedium:       visitor.custom.utm_medium,
+                utmCampaign:     visitor.custom.utm_campaign
+            },
+            account: {
+                id:             event.account_id,
+                departmentId:   event.department.id,
+                departmentName: event.department.name
+            }
+        });
+    }
+
+    // 3. Sign-out callback — reset to a fresh anonymous visitor.
+    function onSignOut() {
+        pendo.clearSession();
+    }
+    </script>
+</body>
+</html>
